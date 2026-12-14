@@ -11,8 +11,12 @@ export default function Home() {
   const [aktif, setAktif] = useState<Tahap | null>(null);
   const [selesai, setSelesai] = useState<number[]>([]);
   const [jawaban, setJawaban] = useState<number | null>(null);
-  const [cekJawaban, setCekJawaban] = useState(false);
+  const [cekJawaban, setCekJawaban] = useState(false); 
 
+  const [pilihanRefleksi, setPilihanRefleksi]= useState<
+    "ya" | "tidak" | null
+  >(null);
+   
   const [informasi, setInformasi] = useState<
     "tentang" | "bantuan" | null
   >(null);
@@ -45,6 +49,7 @@ export default function Home() {
     setAktif(tahap);
     setJawaban(null);
     setCekJawaban(false);
+    setPilihanRefleksi(null);
   }
 
   // Menyimpan progres pembelajaran
@@ -299,15 +304,13 @@ export default function Home() {
                 )}
                 {/* Jika konten berupa video YouTube */}
                 {blok.video && (
-                  <div className="w-full aspect-video my-4">
-                   <iframe width="700"
-                    height="400" 
+                  <div className="video-container my-4">
+                   <iframe 
                     src={blok.video}
                     title={blok.judul || "video pembelajaran"}
-                    frameBorder={0}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    referrerPolicy="strict-origin-when-cross-origin" 
-                    allowFullScreen></iframe>
+                    allowFullScreen
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"  
+                    />
                     </div>
                 )}
                 {/* Jika konten berupa file pdf */}
@@ -453,19 +456,85 @@ export default function Home() {
                         : "Belum tepat. Coba lagi."}
                     </strong>
 
+                    {jawaban === aktif.soal.benar && (
                     <p>
                       {aktif.soal.pembahasan}
                     </p>
+                    )}
                   </div>
                 )}
               </div>
             )}
 
+            {/*REFLEKSI PEMAHAMAN*/}
+            {aktif.refleksi && (
+              <div className="refleksi">
+              
+               <h3 style={{ fontSize: "25px" }}>
+                 💗 Refleksi Pemahaman
+               </h3>
+
+               <p style={{ fontSize: "20px" }}>
+                {aktif.refleksi.pertanyaan}
+               </p>
+              
+              <div className="opsi">
+                {aktif.refleksi.pilihan.map((teks, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className="Opsi-item"
+                    onClick={() => {
+                      setPilihanRefleksi(
+                        i === 0 ? "tidak" : "ya"
+                      );
+                 }}
+                >
+                  {teks}
+                </button>
+               ))}
+              </div>
+     
+              {pilihanRefleksi === "ya" && (
+                <div className="feedback betul">
+                  <strong>Bagus! 🎉</strong>
+                  <p>
+                    Kamu dapat melanjutkan ke tahap berikutnya.
+                    Terus semangat belajar!
+                  </p>
+                </div>
+              )}
+
+              {pilihanRefleksi === "tidak" && (
+                <div className="feedback">
+                  <strong>Tidak apa-apa! 💙</strong>
+                  <p>
+                    Kamu bisa mengulang kembali membaca materi, menonton kembali video pembelajaran, dan mencoba mengulang kembali latihan soal-soal diatas.
+                  </p>
+                </div>  
+              )}
+
+           </div>
+            )}
+
             {/* TOMBOL PENYELESAIAN */}
             <p className="catatan">
-              {aktif.soal
+              {aktif.soal ? (
+                !cekJawaban
                 ? "Jawab cek pemahaman dengan benar sebelum menandai tahap selesai."
-                : "Baca dan pahami seluruh petunjuk yang diberikan sebelum melanjutkan pembelajaran."}
+                : jawaban === aktif.soal.benar
+                ? "Kamu dapat menandai tahap ini selesai."
+                : "Silahkan perbaiki jawabanmu terlebih dahulu."
+              ) : 
+              aktif.refleksi ? (
+                pilihanRefleksi === null 
+                ?"Pilih kondisi sesuai apa yang kamu rasakan."
+                :pilihanRefleksi ==="tidak"
+                ? "Silahkan pelajari kembali materi sebelumnya"
+                :"Hebat! Kamu siap melanjutkan pembelajaran"
+              ): (
+               "Baca dan pahami seluruh petunjuk yang diberikan." 
+              )}
             </p>
 
             <button
@@ -474,11 +543,16 @@ export default function Home() {
                 aktif.soal !== null &&
                 (!cekJawaban ||
                   jawaban !== aktif.soal.benar)
+                  ||
+                  (Boolean(aktif.refleksi) &&
+                pilihanRefleksi !== "ya")
               }
               onClick={tandaiSelesai}
             >
               {aktif.soal
                 ? "✓ Tandai Tahap Selesai"
+                :aktif.refleksi
+                ?"✓ Tandai Tahap Selesai"
                 : "✓ Saya Mengerti, Lanjutkan Belajar"}
             </button>
           </section>
@@ -563,7 +637,7 @@ export default function Home() {
             </p>
           </section>
         </div>
-      )}
+  )}
     </main>
   );
 }

@@ -31,6 +31,12 @@ export type Tahap = {
 
   // Soal opsional, boleh null
   soal: Soal | null;
+
+ //Refleksi Pemahaman
+ refleksi?: {
+   pertanyaan: string;
+   pilihan: string[];
+ };
 };
 
 export const daftarTahap: Tahap[] = [
@@ -192,13 +198,14 @@ export const daftarTahap: Tahap[] = [
 
     wordwall: "",
     
-    soal: {
-      pertanyaan:
-        "Bagaimana, apakah kamu semakin memahami bilangan berpangkat?",
-      pilihan: ["Tidak, saya masih kurang memahami", "Ya, tentu saja"],
-      benar: 1,
-      pembahasan:
-        "Setiap latihan yang kamu kerjakan akan membantumu menjadi semakin mahir. Jika kamu sudah memahami, maka pilih Ya, tentu saja untuk melanjutkan ke tahap berikutnya",
+    soal: null,
+    
+    refleksi: {
+      pertanyaan:"Bagaimana apakah kamu semakin memahami bilangan berpangkat?", 
+      pilihan: [
+        "Tidak, saya masih kurang memahami",
+        "Ya, tentu saja"
+      ]
     },
   },
 
