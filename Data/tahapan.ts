@@ -108,7 +108,7 @@ export const daftarTahap: Tahap[] = [
         jenis: "biru",
         isi:
          "Perhatikan Video Pembelajaran Berikut Ini",
-         video:"https://www.youtube.com/embed/B6KKjpHnMKM",
+         video:"https://www.youtube.com/embed/7Al4xaKHSzU",
       },
       {
         judul: "📖✏️ Konsep Bilangan Berpangkat",
@@ -140,14 +140,14 @@ export const daftarTahap: Tahap[] = [
         jenis: "biru",
         isi:
           "Silahkan baca materi pembelajaran berikut ini:",
-        bacaan: "https://drive.google.com/file/d/1vltU6NbBepeRGvqERcRCjFx4XOn6V_Rc/preview",
+        bacaan: "https://drive.google.com/file/d/1AHHUAo5q-5uawMWwFFrrfAtFw6fteaBH/preview",
       },
       {
         judul: "🎬 Video Pembelajaran",
         jenis: "krem",
         isi:
           "Mempelajari Sifat-Sifat Bilangan Berpangkat",
-        video: "https://www.youtube.com/embed/vP8wLVgoYmE",
+        video: "https://www.youtube.com/embed/hfqKX5sTUYg",
       },
     
     ],

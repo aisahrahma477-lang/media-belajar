@@ -533,7 +533,11 @@ export default function Home() {
                 ? "Silahkan pelajari kembali materi sebelumnya"
                 :"Hebat! Kamu siap melanjutkan pembelajaran"
               ): (
-               "Baca dan pahami seluruh petunjuk yang diberikan." 
+                aktif.id === 2
+                ?"Tandai tahap ini setelah kamu selesai menonton video dan menjawab semua soal."
+                :aktif.id === 5
+                ?"Tandai tahap ini setelah kamu menyelesaikan seluruh soal pada kuis Tantangan Taklukan Bilangan Berpangkat."
+               :"Baca dan pahami seluruh petunjuk yang diberikan." 
               )}
             </p>
 
@@ -553,6 +557,10 @@ export default function Home() {
                 ? "✓ Tandai Tahap Selesai"
                 :aktif.refleksi
                 ?"✓ Tandai Tahap Selesai"
+                :aktif.id === 2
+                ? "✓ Sudah dipelajari"
+                :aktif.id === 5
+                ?"✓ Sudah dipelajari"
                 : "✓ Saya Mengerti, Lanjutkan Belajar"}
             </button>
           </section>
